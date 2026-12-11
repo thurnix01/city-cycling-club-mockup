@@ -1,0 +1,431 @@
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useEffect, useMemo, useState } from 'react'
+import './App.css'
+import {
+  BENEFITS,
+  GALLERY,
+  HERO_IMAGE,
+  LOGO,
+  MEMBERSHIP,
+  PACE_GROUPS,
+  TIMELINE,
+} from './data'
+
+type PaceId = (typeof PACE_GROUPS)[number]['id']
+
+function useNextRideLabel() {
+  return useMemo(() => {
+    const now = new Date()
+    const day = now.getDay()
+    // Next Sat/Sun/public-holiday stand-in: next Saturday or Sunday
+    const daysUntilSat = (6 - day + 7) % 7 || 7
+    const daysUntilSun = (0 - day + 7) % 7 || 7
+    const days = Math.min(daysUntilSat, daysUntilSun)
+    const next = new Date(now)
+    next.setDate(now.getDate() + (day === 0 || day === 6 ? 0 : days))
+    const label = next.toLocaleDateString('en-ZA', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    })
+    const isToday = day === 0 || day === 6
+    return { label, isToday }
+  }, [])
+}
+
+export default function App() {
+  const reduceMotion = useReducedMotion()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [pace, setPace] = useState<PaceId>('club')
+  const [tier, setTier] = useState('family')
+  const [lightbox, setLightbox] = useState<string | null>(null)
+  const ride = useNextRideLabel()
+  const activePace = PACE_GROUPS.find((g) => g.id === pace) ?? PACE_GROUPS[1]
+
+  const { scrollY } = useScroll()
+  const heroY = useTransform(scrollY, [0, 500], [0, reduceMotion ? 0 : 90])
+  const heroScale = useTransform(scrollY, [0, 500], [1.04, reduceMotion ? 1.04 : 1.12])
+
+  useEffect(() => {
+    if (!lightbox) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [lightbox])
+
+  return (
+    <>
+      <div className="mock-banner">
+        <span>Design mockup — not the live WordPress site.</span>
+        <a href="https://citycyclingclub.co.za/" target="_blank" rel="noreferrer">
+          View live site
+        </a>
+      </div>
+
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+
+      <header className="site-nav">
+        <div className="container">
+          <a className="brand" href="#top" aria-label="City Cycling Club home">
+            <img src={LOGO} alt="" width={42} height={42} />
+            <span className="brand-text">
+              <strong>City Cycling Club</strong>
+              <span>Cape Town · Est. 1891</span>
+            </span>
+          </a>
+
+          <nav className="nav-links" aria-label="Primary">
+            <a href="#rides">Rides</a>
+            <a href="#join">Join</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#history">History</a>
+            <a href="#contact">Contact</a>
+          </nav>
+
+          <a className="btn btn-primary nav-cta" href="#join">
+            Become a member
+          </a>
+
+          <button
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-label="Main menu"
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+
+        <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
+          <a href="#rides" onClick={() => setMenuOpen(false)}>
+            Rides
+          </a>
+          <a href="#join" onClick={() => setMenuOpen(false)}>
+            Join
+          </a>
+          <a href="#gallery" onClick={() => setMenuOpen(false)}>
+            Gallery
+          </a>
+          <a href="#history" onClick={() => setMenuOpen(false)}>
+            History
+          </a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>
+            Contact
+          </a>
+          <a className="btn btn-primary" href="#join" onClick={() => setMenuOpen(false)}>
+            Become a member
+          </a>
+        </div>
+      </header>
+
+      <main id="main">
+        <section className="hero" id="top" aria-label="City Cycling Club">
+          <motion.div className="hero-media" style={{ y: heroY }}>
+            <motion.img
+              src={HERO_IMAGE}
+              alt="City Cycling Club riders racing"
+              style={{ scale: heroScale }}
+            />
+          </motion.div>
+          <div className="hero-shade" />
+
+          <div className="hero-inner">
+            <motion.div
+              className="hero-brand"
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <img src={LOGO} alt="City Cycling Club crest" width={88} height={88} />
+              <span className="eyebrow" style={{ margin: 0 }}>
+                Est. 1891 · Edgemead, Cape Town
+              </span>
+            </motion.div>
+
+            <motion.h1
+              initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            >
+              City Cycling Club
+            </motion.h1>
+
+            <motion.p
+              className="hero-lead"
+              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Cape Town’s oldest cycling club. All disciplines, all paces — from the clubhouse
+              behind Edgemead Community Centre.
+            </motion.p>
+
+            <motion.div
+              className="hero-actions"
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <a className="btn btn-primary" href="#join">
+                Member sign up
+              </a>
+              <a className="btn btn-ghost" href="#rides">
+                This weekend’s ride
+              </a>
+            </motion.div>
+          </div>
+
+          <div className="hero-scroll" aria-hidden>
+            Scroll
+          </div>
+        </section>
+
+        <section className="section weekend" id="rides">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">This weekend</span>
+              <h2>Ride with the club</h2>
+              <p>
+                Rides start and end at the clubhouse every Saturday, Sunday and public holiday.
+                Helmets on. Rules of the road. Pick your pace.
+              </p>
+            </div>
+
+            <div className="ride-panel">
+              <div className="ride-meta">
+                <h3>{ride.isToday ? 'Rolling today' : 'Next club ride'}</h3>
+                <div className="ride-chips">
+                  <span className="chip">
+                    <strong>{ride.label}</strong>
+                  </span>
+                  <span className="chip">Depart 06:30</span>
+                  <span className="chip">Edgemead clubhouse</span>
+                </div>
+                <p style={{ color: 'var(--muted)' }}>
+                  Meet behind Edgemead Community Centre, by the soccer field. Choose a pace group
+                  below — same start, different effort.
+                </p>
+                <div className="ride-actions">
+                  <a
+                    className="btn btn-primary"
+                    href="https://maps.app.goo.gl/6bcMfPbUpMCuaVPZ7"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Open meet point
+                  </a>
+                  <a className="btn btn-ghost" href="https://wa.me/" aria-disabled>
+                    WhatsApp the club
+                  </a>
+                </div>
+              </div>
+
+              <div className="pace-tabs" role="tablist" aria-label="Pace groups">
+                {PACE_GROUPS.map((group) => (
+                  <button
+                    key={group.id}
+                    role="tab"
+                    aria-selected={pace === group.id}
+                    className={`pace-tab ${pace === group.id ? 'active' : ''}`}
+                    onClick={() => setPace(group.id)}
+                  >
+                    <div className="label">
+                      <span>{group.label}</span>
+                      <span className="pace">{group.pace}</span>
+                    </div>
+                    <p>{group.id === pace ? activePace.copy : group.copy}</p>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section benefits">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">Why join</span>
+              <h2>Membership that gets you on the road</h2>
+              <p>Annual membership. Clear benefits. A clubhouse to come back to.</p>
+            </div>
+            <ol className="benefit-list">
+              {BENEFITS.map((item, i) => (
+                <motion.li
+                  key={item}
+                  initial={reduceMotion ? false : { opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.6 }}
+                  transition={{ duration: 0.45, delay: i * 0.06 }}
+                >
+                  <span className="num">0{i + 1}</span>
+                  <span>{item}</span>
+                </motion.li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="section membership" id="join">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">Membership</span>
+              <h2>Choose your level</h2>
+              <p>
+                Renewable annually. Family membership is for the same household at the same
+                address. Select a tier to continue.
+              </p>
+            </div>
+
+            <div className="tier-grid">
+              {MEMBERSHIP.map((plan) => (
+                <button
+                  key={plan.id}
+                  className={`tier ${'featured' in plan && plan.featured ? 'featured' : ''} ${tier === plan.id ? 'selected' : ''}`}
+                  onClick={() => setTier(plan.id)}
+                  aria-pressed={tier === plan.id}
+                >
+                  <h3>{plan.name}</h3>
+                  <div className="price">
+                    <strong>{plan.price}</strong>
+                    <span>{plan.period}</span>
+                  </div>
+                  <p>{plan.note}</p>
+                  <span className="select-label">
+                    {tier === plan.id ? 'Selected' : 'Select'}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <div style={{ marginTop: '1.5rem' }}>
+              <a
+                className="btn btn-primary"
+                href="https://citycyclingclub.co.za/membership-levels/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Continue on live site
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="section gallery" id="gallery">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">Club life</span>
+              <h2>Our happy members</h2>
+              <p>Race days, club rides, and the people who keep the wheels turning.</p>
+            </div>
+
+            <div className="gallery-grid">
+              {GALLERY.map((shot) => (
+                <button
+                  key={shot.src}
+                  className="gallery-item"
+                  onClick={() => setLightbox(shot.src)}
+                  aria-label={`Open image: ${shot.alt}`}
+                >
+                  <img src={shot.src} alt={shot.alt} loading="lazy" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section heritage" id="history">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">Heritage</span>
+              <h2>How the club came to be</h2>
+              <p>
+                From 19th-century Cape Town athletics to a cycling club still rolling in Edgemead.
+              </p>
+            </div>
+
+            <div className="timeline">
+              {TIMELINE.map((item, i) => (
+                <motion.div
+                  key={item.year}
+                  className="timeline-item"
+                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.4, delay: i * 0.04 }}
+                >
+                  <div className="year">{item.year}</div>
+                  <p>{item.text}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section contact" id="contact">
+          <div className="container contact-grid">
+            <div>
+              <div className="section-head" style={{ marginBottom: '1.25rem' }}>
+                <span className="eyebrow">Contact</span>
+                <h2>Find us in Edgemead</h2>
+              </div>
+              <div className="contact-details">
+                <p>83 Edgemead Dr, Edgemead, Cape Town, 7441</p>
+                <p>
+                  Clubhouse start point behind Edgemead Community Centre, by the soccer field.
+                </p>
+                <p>
+                  <a href="mailto:info@citycyclingclub.co.za">info@citycyclingclub.co.za</a>
+                </p>
+              </div>
+            </div>
+            <div>
+              <a className="btn btn-primary" href="mailto:info@citycyclingclub.co.za">
+                Email the club
+              </a>
+            </div>
+          </div>
+
+          <div className="container">
+            <footer className="site-footer">
+              <span>© {new Date().getFullYear()} City Cycling Club</span>
+              <span>Homepage redesign mockup · React preview</span>
+            </footer>
+          </div>
+        </section>
+      </main>
+
+      <AnimatePresence>
+        {lightbox && (
+          <motion.div
+            className="lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Image preview"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightbox(null)}
+          >
+            <button className="lightbox-close" aria-label="Close" onClick={() => setLightbox(null)}>
+              ×
+            </button>
+            <motion.img
+              src={lightbox}
+              alt=""
+              initial={reduceMotion ? false : { scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.98, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  )
+}
