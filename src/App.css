@@ -356,6 +356,18 @@
   color: var(--ink);
 }
 
+.benefits .container,
+.heritage .container {
+  width: min(40rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+  text-align: left;
+}
+
+.benefits .section-head,
+.heritage .section-head {
+  max-width: none;
+}
+
 .benefits .section-head p {
   color: #5b6573;
 }
