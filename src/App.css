@@ -545,6 +545,7 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 0.25rem;
+  scroll-behavior: smooth;
   padding-bottom: 0.5rem;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
@@ -595,28 +596,107 @@
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(5, 6, 8, 0.88);
+  background: rgba(5, 6, 8, 0.9);
   display: grid;
   place-items: center;
   padding: 1.25rem;
 }
 
-.lightbox img {
-  max-height: min(82vh, 900px);
-  max-width: min(92vw, 1100px);
-  border-radius: 0.75rem;
+.lightbox-stage {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: center;
+  max-width: min(94vw, 1100px);
+  width: 100%;
 }
 
-.lightbox-close {
+.lightbox-image {
+  max-height: min(74vh, 860px);
+  max-width: min(92vw, 1100px);
+  width: auto;
+  height: auto;
+  border-radius: 0.75rem;
+  cursor: zoom-in;
+  transform-origin: center center;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.lightbox.is-zoomed .lightbox-image {
+  cursor: zoom-out;
+  max-height: min(88vh, 980px);
+}
+
+.lightbox-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.1rem;
+  color: rgba(232, 237, 242, 0.85);
+  font-size: 0.9rem;
+}
+
+.lightbox-toolbar p {
+  margin: 0;
+  max-width: 28rem;
+  text-align: center;
+}
+
+.lightbox-toggle {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lightbox-toggle:hover,
+.lightbox-toggle[aria-pressed='true'] {
+  border-color: var(--club-red);
+  color: #fff;
+  background: rgba(252, 5, 58, 0.18);
+}
+
+.lightbox-close,
+.lightbox-nav {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.08);
+  font-size: 1.35rem;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.lightbox-close {
+  top: 1rem;
+  right: 1rem;
   font-size: 1.25rem;
+}
+
+.lightbox-prev {
+  left: max(0.75rem, 2vw);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-next {
+  right: max(0.75rem, 2vw);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-nav:hover,
+.lightbox-close:hover {
+  border-color: var(--club-red);
+  color: var(--club-red);
 }
 
 /* —— Heritage —— */

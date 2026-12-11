@@ -38,32 +38,62 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [pace, setPace] = useState<PaceId>('club')
   const [tier, setTier] = useState('family')
-  const [lightbox, setLightbox] = useState<string | null>(null)
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const [lightboxZoomed, setLightboxZoomed] = useState(false)
   const galleryRef = useRef<HTMLDivElement>(null)
+  const galleryAnimRef = useRef<number | null>(null)
   const ride = useNextRideLabel()
   const activePace = PACE_GROUPS.find((g) => g.id === pace) ?? PACE_GROUPS[1]
+  const activeShot = lightboxIndex === null ? null : GALLERY[lightboxIndex]
+
+  const openLightbox = (index: number) => {
+    setLightboxIndex(index)
+    setLightboxZoomed(false)
+  }
+
+  const closeLightbox = () => {
+    setLightboxIndex(null)
+    setLightboxZoomed(false)
+  }
+
+  const stepLightbox = (direction: 1 | -1) => {
+    setLightboxIndex((current) => {
+      if (current === null) return current
+      const next = (current + direction + GALLERY.length) % GALLERY.length
+      return next
+    })
+    setLightboxZoomed(false)
+  }
 
   const scrollGallery = (direction: 1 | -1) => {
     const track = galleryRef.current
     if (!track) return
     const card = track.querySelector<HTMLElement>('.gallery-item')
     const step = card ? card.offsetWidth + 16 : track.clientWidth * 0.75
+    const max = track.scrollWidth - track.clientWidth
     const from = track.scrollLeft
-    const to = from + direction * step
-    if (reduceMotion) {
+    const to = Math.max(0, Math.min(max, from + direction * step))
+    if (reduceMotion || Math.abs(to - from) < 1) {
       track.scrollLeft = to
       return
     }
+    if (galleryAnimRef.current) cancelAnimationFrame(galleryAnimRef.current)
     const distance = to - from
-    const duration = 620
+    const duration = 780
     const start = performance.now()
-    const easeIn = (t: number) => t * t
+    // Smooth ease-in-out for carousel travel
+    const easeInOut = (t: number) =>
+      t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration)
-      track.scrollLeft = from + distance * easeIn(t)
-      if (t < 1) requestAnimationFrame(tick)
+      track.scrollLeft = from + distance * easeInOut(t)
+      if (t < 1) {
+        galleryAnimRef.current = requestAnimationFrame(tick)
+      } else {
+        galleryAnimRef.current = null
+      }
     }
-    requestAnimationFrame(tick)
+    galleryAnimRef.current = requestAnimationFrame(tick)
   }
 
   const { scrollY } = useScroll()
@@ -71,13 +101,19 @@ export default function App() {
   const heroScale = useTransform(scrollY, [0, 500], [1.04, reduceMotion ? 1.04 : 1.12])
 
   useEffect(() => {
-    if (!lightbox) return
+    if (lightboxIndex === null) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightbox(null)
+      if (e.key === 'Escape') closeLightbox()
+      if (e.key === 'ArrowLeft') stepLightbox(-1)
+      if (e.key === 'ArrowRight') stepLightbox(1)
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        setLightboxZoomed((z) => !z)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [lightbox])
+  }, [lightboxIndex])
 
   return (
     <>
@@ -359,11 +395,11 @@ export default function App() {
 
           <div className="gallery-viewport">
             <div className="gallery-track" ref={galleryRef} tabIndex={0} aria-label="Member photo carousel">
-              {GALLERY.map((shot) => (
+              {GALLERY.map((shot, index) => (
                 <button
                   key={shot.src}
                   className="gallery-item"
-                  onClick={() => setLightbox(shot.src)}
+                  onClick={() => openLightbox(index)}
                   aria-label={`Open image: ${shot.alt}`}
                 >
                   <img src={shot.src} alt={shot.alt} loading="lazy" />
@@ -435,28 +471,72 @@ export default function App() {
       </main>
 
       <AnimatePresence>
-        {lightbox && (
+        {activeShot && lightboxIndex !== null && (
           <motion.div
-            className="lightbox"
+            className={`lightbox ${lightboxZoomed ? 'is-zoomed' : ''}`}
             role="dialog"
             aria-modal="true"
             aria-label="Image preview"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setLightbox(null)}
+            onClick={closeLightbox}
           >
-            <button className="lightbox-close" aria-label="Close" onClick={() => setLightbox(null)}>
+            <button className="lightbox-close" aria-label="Close" onClick={closeLightbox}>
               ×
             </button>
-            <motion.img
-              src={lightbox}
-              alt=""
-              initial={reduceMotion ? false : { scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.98, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-            />
+            <button
+              type="button"
+              className="lightbox-nav lightbox-prev"
+              aria-label="Previous image"
+              onClick={(e) => {
+                e.stopPropagation()
+                stepLightbox(-1)
+              }}
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="lightbox-nav lightbox-next"
+              aria-label="Next image"
+              onClick={(e) => {
+                e.stopPropagation()
+                stepLightbox(1)
+              }}
+            >
+              ›
+            </button>
+
+            <div className="lightbox-stage" onClick={(e) => e.stopPropagation()}>
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeShot.src}
+                  src={activeShot.src}
+                  alt={activeShot.alt}
+                  className="lightbox-image"
+                  initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: lightboxZoomed ? 1.18 : 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={() => setLightboxZoomed((z) => !z)}
+                />
+              </AnimatePresence>
+              <div className="lightbox-toolbar">
+                <p>{activeShot.alt}</p>
+                <button
+                  type="button"
+                  className="lightbox-toggle"
+                  aria-pressed={lightboxZoomed}
+                  onClick={() => setLightboxZoomed((z) => !z)}
+                >
+                  {lightboxZoomed ? 'Fit image' : 'Zoom image'}
+                </button>
+                <span>
+                  {lightboxIndex + 1} / {GALLERY.length}
+                </span>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
