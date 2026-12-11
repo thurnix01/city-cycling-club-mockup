@@ -4,6 +4,9 @@ export const LOGO =
 export const HERO_IMAGE =
   'https://citycyclingclub.co.za/wp-content/uploads/2024/09/24-CityCycling-Nifsah-Synergy-05_11_30_00019.jpg'
 
+export const BG_VIDEO =
+  'https://citycyclingclub.co.za/wp-content/uploads/2024/07/cycling_vid.mp4'
+
 export const PACE_GROUPS = [
   {
     id: 'new',

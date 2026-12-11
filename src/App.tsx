@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import {
   BENEFITS,
+  BG_VIDEO,
   GALLERY,
   HERO_IMAGE,
   LOGO,
@@ -373,6 +374,31 @@ export default function App() {
                 Continue on live site
               </a>
             </div>
+          </div>
+        </section>
+
+        <section className="video-break" aria-label="Club ride film">
+          <div className="video-break-fixed" aria-hidden="true">
+            <video
+              className="video-break-media"
+              src={BG_VIDEO}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
+            <div className="video-break-shade" />
+          </div>
+          <div className="video-break-content">
+            <span className="eyebrow">On the road</span>
+            <h2>Cape Town mornings. Club wheels.</h2>
+            <p>
+              From Edgemead out onto the Peninsula — the club film stays with you as you scroll.
+            </p>
+            <a className="btn btn-primary" href="#rides">
+              See this weekend’s ride
+            </a>
           </div>
         </section>
 
