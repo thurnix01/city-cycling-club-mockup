@@ -439,23 +439,28 @@ export default function App() {
 
         <section className="section contact" id="contact">
           <div className="container contact-grid">
-            <div>
-              <div className="section-head" style={{ marginBottom: '1.25rem' }}>
-                <span className="eyebrow">Contact</span>
-                <h2>Find us in Edgemead</h2>
-              </div>
-              <div className="contact-details">
-                <p>83 Edgemead Dr, Edgemead, Cape Town, 7441</p>
-                <p>
-                  Clubhouse start point behind Edgemead Community Centre, by the soccer field.
-                </p>
-                <p>
-                  <a href="mailto:info@citycyclingclub.co.za">info@citycyclingclub.co.za</a>
-                </p>
-              </div>
+            <div className="section-head" style={{ marginBottom: '1.25rem' }}>
+              <span className="eyebrow">Contact</span>
+              <h2>Find us in Edgemead</h2>
             </div>
-            <div>
-              <a className="btn btn-primary" href="mailto:info@citycyclingclub.co.za">
+            <div className="contact-details">
+              <p>83 Edgemead Dr, Edgemead, Cape Town, 7441</p>
+              <p>
+                Clubhouse start point behind Edgemead Community Centre, by the soccer field.
+              </p>
+              <p>
+                <a href="mailto:info@citycyclingclub.co.za" target="_blank" rel="noopener noreferrer">
+                  info@citycyclingclub.co.za
+                </a>
+              </p>
+            </div>
+            <div className="contact-actions">
+              <a
+                className="btn btn-primary"
+                href="mailto:info@citycyclingclub.co.za"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Email the club
               </a>
             </div>

@@ -753,8 +753,16 @@
 }
 
 .contact-grid {
+  width: min(40rem, calc(100% - 2.5rem));
+  margin-inline: auto;
   display: grid;
-  gap: 2rem;
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.contact-grid .section-head {
+  max-width: none;
+  margin-bottom: 0;
 }
 
 .contact-details {
@@ -772,6 +780,12 @@
   color: var(--club-red);
 }
 
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.35rem;
+}
+
 .site-footer {
   padding: 1.4rem 0 2rem;
   border-top: 1px solid var(--line);
@@ -781,11 +795,4 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem;
-}
-
-@media (min-width: 820px) {
-  .contact-grid {
-    grid-template-columns: 1.2fr 0.8fr;
-    align-items: end;
-  }
 }
