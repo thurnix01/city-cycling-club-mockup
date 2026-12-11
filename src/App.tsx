@@ -308,6 +308,31 @@ export default function App() {
           </div>
         </section>
 
+        <section className="video-break" aria-label="Club ride film">
+          <div className="video-break-fixed" aria-hidden="true">
+            <video
+              className="video-break-media"
+              src={BG_VIDEO}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
+            <div className="video-break-shade" />
+          </div>
+          <div className="video-break-content">
+            <span className="eyebrow">On the road</span>
+            <h2>Cape Town mornings. Club wheels.</h2>
+            <p>
+              From Edgemead out onto the Peninsula — the club film stays put while you pull the page up.
+            </p>
+            <a className="btn btn-primary" href="#join">
+              Become a member
+            </a>
+          </div>
+        </section>
+
         <section className="section benefits">
           <div className="container">
             <div className="section-head">
@@ -374,31 +399,6 @@ export default function App() {
                 Continue on live site
               </a>
             </div>
-          </div>
-        </section>
-
-        <section className="video-break" aria-label="Club ride film">
-          <div className="video-break-fixed" aria-hidden="true">
-            <video
-              className="video-break-media"
-              src={BG_VIDEO}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-            />
-            <div className="video-break-shade" />
-          </div>
-          <div className="video-break-content">
-            <span className="eyebrow">On the road</span>
-            <h2>Cape Town mornings. Club wheels.</h2>
-            <p>
-              From Edgemead out onto the Peninsula — the club film stays with you as you scroll.
-            </p>
-            <a className="btn btn-primary" href="#rides">
-              See this weekend’s ride
-            </a>
           </div>
         </section>
 

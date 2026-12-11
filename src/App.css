@@ -1,14 +1,22 @@
 .mock-banner,
-.site-nav,
+.site-nav {
+  position: relative;
+  z-index: 50;
+}
+
 .hero,
-.weekend,
+.weekend {
+  position: relative;
+  z-index: 2;
+}
+
 .benefits,
 .membership,
 .gallery,
 .heritage,
 .contact {
   position: relative;
-  z-index: 1;
+  z-index: 3;
 }
 
 /* —— Nav —— */
@@ -500,11 +508,13 @@
   }
 }
 
-/* —— Fixed video break —— */
+/* —— Sticky video break (pins; Why Join pulls up over it) —— */
 .video-break {
-  position: relative;
-  isolation: isolate;
-  min-height: min(100svh, 820px);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100svh;
+  min-height: 640px;
   display: grid;
   place-items: center;
   padding: clamp(4rem, 8vw, 6.5rem) 1.25rem;
@@ -512,7 +522,7 @@
 }
 
 .video-break-fixed {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
