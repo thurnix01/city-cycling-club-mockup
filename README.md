@@ -10,7 +10,7 @@ This is a staging mockup only — not connected to WordPress membership checkout
 
 - Brand-led hero (crest + name dominate the first viewport)
 - Club red `#FC053A` on asphalt charcoal, cool mist neutrals
-- Type: **Unbounded** (display) + **Figtree** (body)
+- Type: **Montserrat** (display) + **Figtree** (body)
 - Interactions: pace-group tabs, membership select, gallery lightbox, scroll-linked hero parallax
 
 ## Develop
