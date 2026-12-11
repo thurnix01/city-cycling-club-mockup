@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import {
   BENEFITS,
@@ -39,8 +39,32 @@ export default function App() {
   const [pace, setPace] = useState<PaceId>('club')
   const [tier, setTier] = useState('family')
   const [lightbox, setLightbox] = useState<string | null>(null)
+  const galleryRef = useRef<HTMLDivElement>(null)
   const ride = useNextRideLabel()
   const activePace = PACE_GROUPS.find((g) => g.id === pace) ?? PACE_GROUPS[1]
+
+  const scrollGallery = (direction: 1 | -1) => {
+    const track = galleryRef.current
+    if (!track) return
+    const card = track.querySelector<HTMLElement>('.gallery-item')
+    const step = card ? card.offsetWidth + 16 : track.clientWidth * 0.75
+    const from = track.scrollLeft
+    const to = from + direction * step
+    if (reduceMotion) {
+      track.scrollLeft = to
+      return
+    }
+    const distance = to - from
+    const duration = 620
+    const start = performance.now()
+    const easeIn = (t: number) => t * t
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration)
+      track.scrollLeft = from + distance * easeIn(t)
+      if (t < 1) requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+  }
 
   const { scrollY } = useScroll()
   const heroY = useTransform(scrollY, [0, 500], [0, reduceMotion ? 0 : 90])
@@ -317,14 +341,24 @@ export default function App() {
         </section>
 
         <section className="section gallery" id="gallery">
-          <div className="container">
+          <div className="container gallery-head-row">
             <div className="section-head">
               <span className="eyebrow">Club life</span>
               <h2>Our happy members</h2>
               <p>Race days, club rides, and the people who keep the wheels turning.</p>
             </div>
+            <div className="gallery-controls" aria-label="Gallery controls">
+              <button type="button" className="gallery-nav" onClick={() => scrollGallery(-1)} aria-label="Previous images">
+                ‹
+              </button>
+              <button type="button" className="gallery-nav" onClick={() => scrollGallery(1)} aria-label="Next images">
+                ›
+              </button>
+            </div>
+          </div>
 
-            <div className="gallery-grid">
+          <div className="gallery-viewport">
+            <div className="gallery-track" ref={galleryRef} tabIndex={0} aria-label="Member photo carousel">
               {GALLERY.map((shot) => (
                 <button
                   key={shot.src}

@@ -491,38 +491,104 @@
 .gallery {
   background: var(--ink-soft);
   border-block: 1px solid var(--line);
+  overflow: hidden;
 }
 
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+.gallery-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.gallery-head-row .section-head {
+  margin-bottom: 0;
+}
+
+.gallery-controls {
+  display: flex;
   gap: 0.55rem;
+  margin-bottom: 0.25rem;
+}
+
+.gallery-nav {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 1.45rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+.gallery-nav:hover {
+  border-color: var(--club-red);
+  color: var(--club-red);
+  background: rgba(252, 5, 58, 0.1);
+}
+
+.gallery-viewport {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding-inline: max(1rem, calc((100% - min(1120px, calc(100% - 2.5rem))) / 2));
+}
+
+.gallery-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  padding-bottom: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(252, 5, 58, 0.55) transparent;
+}
+
+.gallery-track:focus-visible {
+  outline: 2px solid var(--club-red);
+  outline-offset: 4px;
 }
 
 .gallery-item {
   position: relative;
+  flex: 0 0 min(72vw, 240px);
+  width: min(72vw, 240px);
+  height: min(72vw, 240px);
   overflow: hidden;
   border-radius: 0.7rem;
-  aspect-ratio: 1;
+  aspect-ratio: 1 / 1;
   cursor: zoom-in;
   border: 0;
   padding: 0;
-}
-
-.gallery-item:nth-child(3),
-.gallery-item:nth-child(6) {
-  aspect-ratio: 4 / 5;
+  scroll-snap-align: start;
+  background: #0a0c10;
 }
 
 .gallery-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.55s var(--ease-out);
 }
 
 .gallery-item:hover img {
   transform: scale(1.06);
+}
+
+@media (min-width: 780px) {
+  .gallery-item {
+    flex-basis: 260px;
+    width: 260px;
+    height: 260px;
+  }
 }
 
 .lightbox {
