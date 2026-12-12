@@ -224,6 +224,10 @@
   box-shadow: 0 0 0 3px rgba(252, 5, 58, 0.55);
 }
 
+.hero-brand .eyebrow {
+  color: #fff;
+}
+
 .hero-brand .eyebrow::before {
   display: none;
 }
