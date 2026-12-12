@@ -192,8 +192,7 @@ p {
 }
 
 .mock-banner {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 60;
   display: flex;
   justify-content: center;
