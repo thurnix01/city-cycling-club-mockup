@@ -153,9 +153,9 @@ export default function App() {
           </a>
 
           <button
-            className="menu-toggle"
+            className={`menu-toggle ${menuOpen ? 'open' : ''}`}
             aria-expanded={menuOpen}
-            aria-label="Main menu"
+            aria-label={menuOpen ? 'Close menu' : 'Main menu'}
             onClick={() => setMenuOpen((v) => !v)}
           >
             <span />
