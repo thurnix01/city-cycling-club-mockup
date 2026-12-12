@@ -7,6 +7,24 @@ export const HERO_IMAGE =
 export const BG_VIDEO =
   'https://citycyclingclub.co.za/wp-content/uploads/2024/07/cycling_vid.mp4'
 
+export const SOCIALS = [
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/CCyclingClub/',
+    tone: 'facebook',
+  },
+  {
+    name: 'Strava',
+    href: 'https://strava.app.link/MXbFBNgLOLb',
+    tone: 'strava',
+  },
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/citycyclingathleticclub/',
+    tone: 'instagram',
+  },
+] as const
+
 export const PACE_GROUPS = [
   {
     id: 'new',

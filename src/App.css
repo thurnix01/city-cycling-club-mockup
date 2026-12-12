@@ -893,7 +893,65 @@
   display: flex;
   justify-content: center;
   padding-top: 0.35rem;
+}
+
+.socials {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  padding-top: 0.75rem;
   margin-bottom: 2.5rem;
+}
+
+.socials h3 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.socials ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.85rem;
+}
+
+.social-link {
+  width: 3.15rem;
+  height: 3.15rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition:
+    transform 0.22s var(--ease-out),
+    filter 0.22s var(--ease-out);
+}
+
+.social-link svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.social-facebook {
+  background: #fc053a;
+}
+
+.social-strava {
+  background: #6b7280;
+}
+
+.social-instagram {
+  background: #2a2f38;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
 }
 
 .site-footer {

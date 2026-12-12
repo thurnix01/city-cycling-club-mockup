@@ -9,6 +9,7 @@ import {
   LOGO,
   MEMBERSHIP,
   PACE_GROUPS,
+  SOCIALS,
   TIMELINE,
 } from './data'
 
@@ -489,6 +490,47 @@ export default function App() {
               >
                 Email the club
               </a>
+            </div>
+            <div className="socials">
+              <h3>Connect</h3>
+              <ul>
+                {SOCIALS.map((social) => (
+                  <li key={social.name}>
+                    <a
+                      className={`social-link social-${social.tone}`}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.name}
+                    >
+                      {social.tone === 'facebook' && (
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M14.5 8.5V6.8c0-.8.5-1 1-1h1.6V3h-2.6C11.6 3 11 5.2 11 6.6v1.9H9v2.8h2V21h3.5v-9.7h2.6l.4-2.8h-3z"
+                          />
+                        </svg>
+                      )}
+                      {social.tone === 'strava' && (
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M10.2 3 5.4 12.4h3.1L10.2 9l1.7 3.4h3.1L10.2 3zm4.6 9.4-1.5 2.9-1.5-2.9H9.3l4 7.6 4-7.6h-2.5z"
+                          />
+                        </svg>
+                      )}
+                      {social.tone === 'instagram' && (
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 1.8A3.2 3.2 0 0 0 4.8 8v8A3.2 3.2 0 0 0 8 19.2h8A3.2 3.2 0 0 0 19.2 16V8A3.2 3.2 0 0 0 16 4.8H8zm8.35 1.35a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1zM12 8.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 1.8A2 2 0 1 0 14 12a2 2 0 0 0-2-2z"
+                          />
+                        </svg>
+                      )}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
