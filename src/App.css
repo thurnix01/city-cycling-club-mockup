@@ -186,7 +186,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 42%;
   transform: scale(1.04);
 }
 
@@ -579,7 +579,7 @@
   .video-break-fixed {
     background:
       linear-gradient(180deg, rgba(10, 12, 16, 0.55), rgba(10, 12, 16, 0.88)),
-      url('https://citycyclingclub.co.za/wp-content/uploads/2024/09/24-CityCycling-Nifsah-Synergy-05_11_30_00019.jpg')
+      url('/city-cycling-club-mockup/hero-podium.jpg')
         center / cover no-repeat;
   }
 }

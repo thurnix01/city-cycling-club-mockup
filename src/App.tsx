@@ -191,7 +191,7 @@ export default function App() {
           <motion.div className="hero-media" style={{ y: heroY }}>
             <motion.img
               src={HERO_IMAGE}
-              alt="City Cycling Club riders racing"
+              alt="City Cycling Club members on the podium at Double Century"
               style={{ scale: heroScale }}
             />
           </motion.div>

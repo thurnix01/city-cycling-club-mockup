@@ -1,8 +1,7 @@
 export const LOGO =
   'https://citycyclingclub.co.za/wp-content/uploads/2024/08/CYCLINGCLUB_logo.png'
 
-export const HERO_IMAGE =
-  'https://citycyclingclub.co.za/wp-content/uploads/2024/09/24-CityCycling-Nifsah-Synergy-05_11_30_00019.jpg'
+export const HERO_IMAGE = `${import.meta.env.BASE_URL}hero-podium.jpg`
 
 export const BG_VIDEO =
   'https://citycyclingclub.co.za/wp-content/uploads/2024/07/cycling_vid.mp4'
