@@ -513,11 +513,11 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  height: 100svh;
-  min-height: 640px;
+  height: 58svh;
+  min-height: 380px;
   display: grid;
   place-items: center;
-  padding: clamp(4rem, 8vw, 6.5rem) 1.25rem;
+  padding: clamp(2rem, 5vw, 3.25rem) 1.25rem;
   overflow: clip;
 }
 
