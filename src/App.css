@@ -880,6 +880,20 @@
   justify-items: center;
 }
 
+.contact-address {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.contact-address svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  color: var(--club-red);
+}
+
 .contact-details a {
   color: #fff;
   font-weight: 600;

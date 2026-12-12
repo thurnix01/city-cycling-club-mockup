@@ -471,7 +471,21 @@ export default function App() {
               <h2>Find us in Edgemead</h2>
             </div>
             <div className="contact-details">
-              <p>83 Edgemead Dr, Edgemead, Cape Town, 7441</p>
+              <p className="contact-address">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M12 2.5A6.5 6.5 0 0 0 5.5 9c0 4.7 5.4 11.3 6.1 12.1a.5.5 0 0 0 .8 0C13.1 20.3 18.5 13.7 18.5 9A6.5 6.5 0 0 0 12 2.5zm0 8.7A2.2 2.2 0 1 1 12 6.8a2.2 2.2 0 0 1 0 4.4z"
+                  />
+                </svg>
+                <a
+                  href="https://maps.app.goo.gl/6bcMfPbUpMCuaVPZ7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  83 Edgemead Dr, Edgemead, Cape Town, 7441
+                </a>
+              </p>
               <p>
                 Clubhouse start point behind Edgemead Community Centre, by the soccer field.
               </p>
